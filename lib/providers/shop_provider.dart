@@ -3,20 +3,20 @@ import '../models/product.dart';
 
 class ShopProvider with ChangeNotifier {
   // bug 11
-  static const double vatRate = 14;
+  static const double vatRate = 0.14; // The VatRate Is 0.14 Not 14
 
   List<Product> products = [
     const Product(
       id: 'p1',
       title: 'كاميرا احترافية',
-      price: '23000',
+      price: 23000,
       imageUrl: 'https://picsum.photos/seed/p1/400/300',
       description: 'كاميرا بدقة عالية مناسبة للتصوير.',
     ),
     const Product(
       id: 'p2',
       title: 'لابتوب 14 بوصة',
-      price: '44500',
+      price: 44500,
       imageUrl: 'https://picsum.photos/seed/p2/400/300',
       description: 'لابتوب أداء قوي.',
     ),
@@ -30,12 +30,13 @@ class ShopProvider with ChangeNotifier {
   }
 
   void addToCart(Product product) {
-    if (!cart.any((p) => p.id == product.id)) {
-      cart.add(product);
-    }
+    cart.add(product);
+    // Remove If To Add Multiply Cards Not One Only
     // bug 12
 
     recalculateTotal();
+    notifyListeners();
+    // Update Listeners When Data Changed
   }
 
   void removeFromCart(Product product) {
@@ -47,15 +48,16 @@ class ShopProvider with ChangeNotifier {
   }
 
   double calculateFinalPrice(Product product) {
-    double price = double.parse(product.price);
-  // bug 13 check calculation order
-    price += price * 0.14; 
+    double price = product.price;
+    // bug 13 check calculation order
 
     if (price > 10000) {
       price -= price * 0.10;
     }
+    price += price * 0.14;
+    // because The Discount Is Applied Before Vat
 
-    return price; 
+    return price;
   }
 
   void recalculateTotal() {

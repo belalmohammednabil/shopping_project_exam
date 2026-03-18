@@ -1,7 +1,7 @@
 class Product {
   final String id;
   final String title;
-  final String price; //bug 14 
+  final double price; // The Price Is Double Not String
   final String imageUrl;
   final String description;
 

@@ -19,22 +19,23 @@ class _LoginScreenState extends State<LoginScreen> {
   void dispose() {
     // bug 1
     email.dispose();
+    pass.dispose(); // release Controller resources
     super.dispose();
   }
 
   void _login() {
-
-    // BUG 2 – 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
+    // BUG 2 –
 
     if (_formkey.currentState!.validate()) {
-
-      //  BUG 3 
-      Navigator.push(
+      //  To Navigate Home Screen And Remove LoginScreen From Stack
+      Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
+      // Show The Message After Login
     }
   }
 
@@ -55,7 +56,6 @@ class _LoginScreenState extends State<LoginScreen> {
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
               children: [
-
                 const SizedBox(height: 30),
 
                 // Email
@@ -63,9 +63,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: email,
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
-                    // BUG 4 
+                    // BUG 4
                     if (value == null || value.isEmpty) {
                       return 'invalid email';
+                    }
+                    if (!value.contains('@gmail.com')) {
+                      return 'Please Enter InVALID Email';
+                      // ensures The Entered Email belongs Gmail Domain
                     }
                     return null;
                   },
@@ -82,9 +86,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: pass,
                   obscureText: obscure,
                   validator: (value) {
-                    // BUG 5 
+                    // BUG 5
                     if (value == null || value.isEmpty) {
-                      return 'invalid email';
+                      return 'Please Enter Invalid Password';
+                      // Print Invalid Password not Email
+                    }
+                    if (value.length < 6) {
+                      return 'The Password Must At Least 6 Character';
+                      // Added Validation In Password
                     }
                     return null;
                   },
