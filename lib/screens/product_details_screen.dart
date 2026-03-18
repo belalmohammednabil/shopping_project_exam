@@ -15,7 +15,8 @@ class ProductDetailsScreen extends StatelessWidget {
     double price = product.price;
 
     // bug 10
-    double finalPrice = price * 0.14;
+    double finalPrice =
+        price + price * 0.14; // to calculate the TotalPrice After 14 %
 
     return Scaffold(
       appBar: AppBar(title: Text(product.title)),
